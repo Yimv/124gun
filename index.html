@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>124 Gün Geri Sayım | Dursun Şerefinize Yapsın</title>
+  <meta name="description" content="124 günden geriye sayan özel tasarım canlı sayaç ve arka plan videosu.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Arka Plan Video Container -->
+  <div class="video-container">
+    <video id="bg-video" autoplay loop muted playsinline poster="">
+      <source src="Dursun_şerefinize_yapsın_202608051724.mp4" type="video/mp4">
+      Tarayıcınız video etiketini desteklemiyor.
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Parçacık Efekti Canvas -->
+  <canvas id="particles" class="particles-canvas"></canvas>
+
+  <!-- Uygulama Ana Görünümü -->
+  <main class="app-viewport">
+
+    <!-- Üst Başlık -->
+    <header class="brand-header">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span>CANLI GERİ SAYIM</span>
+      </div>
+      <h1 class="main-title">ŞEREFİNİZE</h1>
+      <p class="sub-title">Denizin 2.000.000 USD kazanmasına kalan süre</p>
+    </header>
+
+    <!-- Sayaç Kartı -->
+    <section class="countdown-section" aria-label="124 Günlük Geri Sayım">
+      <div class="glass-card">
+        <div class="countdown-grid">
+          
+          <div class="time-box primary">
+            <div id="days" class="digit-container">124</div>
+            <div class="time-label">GÜN</div>
+          </div>
+
+          <div class="time-box">
+            <div id="hours" class="digit-container">00</div>
+            <div class="time-label">SAAT</div>
+          </div>
+
+          <div class="time-box">
+            <div id="minutes" class="digit-container">00</div>
+            <div class="time-label">DAKİKA</div>
+          </div>
+
+          <div class="time-box">
+            <div id="seconds" class="digit-container">00</div>
+            <div class="time-label">SANİYE</div>
+          </div>
+
+        </div>
+
+        <!-- İlerleme Çubuğu -->
+        <div class="progress-container">
+          <div class="progress-header">
+            <span>Toplam Süre: 124 Gün</span>
+            <span id="percent-text">%0 Geçti</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="target-date-text" class="target-info">Hesaplanıyor...</div>
+    </section>
+
+    <!-- Alt Kontrol Paneli -->
+    <footer class="controls-toolbar">
+      
+      <!-- Ses Aç / Kapat Button -->
+      <button id="btn-audio" class="action-btn" title="Sesi Aç / Kapat" aria-label="Sesi Aç / Kapat">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <span>Sesi Aç</span>
+      </button>
+
+      <!-- Oynat / Duraklat Button -->
+      <button id="btn-play" class="action-btn" title="Videoyu Duraklat / Oynat" aria-label="Videoyu Duraklat / Oynat">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+        <span>Duraklat</span>
+      </button>
+
+      <!-- Sayacı Yeniden Başlat -->
+      <button id="btn-reset" class="action-btn" title="Sayacı Sıfırla" aria-label="Sayacı Sıfırla">
+        <svg viewBox="0 0 24 24">
+          <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+        </svg>
+        <span>Yeniden Başlat</span>
+      </button>
+
+      <!-- Tam Ekran Button -->
+      <button id="btn-fullscreen" class="action-btn" title="Tam Ekran Yap" aria-label="Tam Ekran Yap">
+        <svg viewBox="0 0 24 24">
+          <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+        </svg>
+        <span>Tam Ekran</span>
+      </button>
+
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
